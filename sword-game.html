@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queen Mode</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(to top, #fbc2eb, #a6c1ee);
+  font-family: Arial;
+  text-align: center;
+}
+
+#girl {
+  position: absolute;
+  bottom: 100px;
+  left: 40px;
+  font-size: 60px;
+}
+
+.word {
+  position: absolute;
+  font-size: 32px;
+  font-weight: bold;
+  color: red;
+}
+
+#speech {
+  position: absolute;
+  bottom: 180px;
+  left: 100px;
+  font-size: 20px;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+  display: none;
+}
+
+#crown {
+  position: absolute;
+  bottom: 170px;
+  left: 40px;
+  font-size: 40px;
+  display: none;
+}
+
+#counter {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="counter">Slayed: 0 / 10</div>
+<div id="girl">👩‍🦰⚔️</div>
+<div id="crown">👑 Queen of Amazon</div>
+<div id="speech">I am killing it 💅</div>
+
+<script>
+let kills = 0;
+let maxKills = 10;
+
+function spawnWord() {
+  if (kills >= maxKills) return;
+
+  let word = document.createElement("div");
+  word.className = "word";
+  word.innerText = "INTERVIEWS";
+  word.style.top = (100 + Math.random() * 300) + "px";
+  word.style.right = "-200px";
+  document.body.appendChild(word);
+
+  let pos = -200;
+  let move = setInterval(() => {
+    pos += 4;
+    word.style.right = pos + "px";
+
+    if (pos > window.innerWidth + 200) {
+      clearInterval(move);
+      word.remove();
+      spawnWord();
+    }
+  }, 16);
+
+  word.addEventListener("touchstart", () => {
+    clearInterval(move);
+
+    // Split effect
+    word.innerText = "INTER   VIEWS";
+    word.style.color = "black";
+
+    document.getElementById("speech").style.display = "block";
+
+    setTimeout(() => {
+      document.getElementById("speech").style.display = "none";
+      word.remove();
+    }, 800);
+
+    kills++;
+    document.getElementById("counter").innerText = 
+      "Slayed: " + kills + " / 10";
+
+    if (kills >= maxKills) {
+      document.getElementById("crown").style.display = "block";
+      document.getElementById("speech").innerText = "All Hail the Queen 👑";
+      document.getElementById("speech").style.display = "block";
+    } else {
+      spawnWord();
+    }
+  });
+}
+
+spawnWord();
+</script>
+
+</body>
+</html>
